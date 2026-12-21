@@ -1,0 +1,34 @@
+import { streamText, convertToModelMessages, stepCountIs, type UIMessage } from "ai";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { requireUser } from "@/lib/auth";
+import { AppError } from "@/lib/errors";
+import { genieTools, systemPrompt } from "@/agent/genie";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
+const MODEL = process.env.GENIE_MODEL || "gemini-3.5-flash";
+
+export async function POST(req: Request) {
+  let user;
+  try { user = await requireUser(req); } catch (e) {
+    const err = e as AppError;
+    return Response.json({ error: err.code, message: err.message }, { status: err.status ?? 401 });
+  }
+  const { messages } = (await req.json()) as { messages: UIMessage[] };
+  const lastUser = [...messages].reverse().find((m) => m.role === "user");
+  const lastUserText = lastUser?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
+
+  const { tools, close } = await genieTools(user, lastUserText);
+  const result = streamText({
+    model: google(MODEL),
+    system: await systemPrompt(user),
+    messages: await convertToModelMessages(messages.slice(-20)),
+    tools,
+    stopWhen: stepCountIs(8),
+     maxRetries: 4,
+    onFinish: async () => { await close(); },
+  });
+  return result.toUIMessageStreamResponse();
+}

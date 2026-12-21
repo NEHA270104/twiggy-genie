@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
-const MODEL = process.env.GENIE_MODEL || "gemini-3.5-flash";
+const MODEL = process.env.GENIE_MODEL || "gemini-3.5-flash-lite";
 
 export async function POST(req: Request) {
   let user;
@@ -27,8 +27,12 @@ export async function POST(req: Request) {
     messages: await convertToModelMessages(messages.slice(-20)),
     tools,
     stopWhen: stepCountIs(8),
-     maxRetries: 4,
+    maxRetries: 4,
     onFinish: async () => { await close(); },
   });
-  return result.toUIMessageStreamResponse();
+  // Token usage goes to the client on the finish chunk (used by the eval script for cost).
+  return result.toUIMessageStreamResponse({
+    messageMetadata: ({ part }) =>
+      part.type === "finish" ? { model: MODEL, inputTokens: part.totalUsage.inputTokens, outputTokens: part.totalUsage.outputTokens } : undefined,
+  });
 }

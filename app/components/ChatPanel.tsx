@@ -13,6 +13,7 @@ import type { ChatStatus, UIMessage } from "ai";
 import { triggerRipple } from "./Effects";
 import { MessageBubble } from "./MessageBubble";
 import type {
+  Diet,
   OrderData,
   SpeechRecognitionConstructor,
   SpeechRecognitionInstance,
@@ -22,60 +23,177 @@ interface ChatPanelProps {
   messages: UIMessage[];
   status: ChatStatus;
   error: Error | undefined;
-  latestOrder: OrderData | null;
+  diet: Diet | null;
+  orders: OrderData[];
   onSendMessage: (text: string) => void;
   onStop: () => void;
   onRetry: () => void;
   chatPanelRef: React.RefObject<HTMLElement | null>;
 }
 
-const HINGLISH_CHIP = "Kuch spicy chahiye 300 ke andar";
+type TimeSlot = "morning" | "lunch" | "snack" | "dinner";
 
-function getTimeGreetingAndChips(hour: number): {
+const TIME_GREETINGS: Record<TimeSlot, string> = {
+  morning: "Good morning ☀️",
+  lunch: "Lunch time 🍛",
+  snack: "Snack time ☕",
+  dinner: "Dinner time 🌙",
+};
+
+const DIET_CHIPS: Record<Diet, Record<TimeSlot, string[]>> = {
+  veg: {
+    morning: [
+      "Crispy masala dosa breakfast",
+      "Light poha breakfast under ₹150",
+      "Fresh idli sambar in 25 mins",
+      "Kuch spicy veg chahiye 300 ke andar",
+    ],
+    lunch: [
+      "Homestyle veg thali for lunch",
+      "Veg biryani & raita for two",
+      "Paneer tikka bowl under ₹250",
+      "Kuch spicy veg chahiye 300 ke andar",
+    ],
+    snack: [
+      "Tangy veg chaat under ₹200",
+      "Crispy veg evening snacks",
+      "Chai-time veg bites in 25 mins",
+      "Kuch spicy veg chahiye 300 ke andar",
+    ],
+    dinner: [
+      "Comforting veg dinner under ₹300",
+      "A sweet dessert under ₹150",
+      "Veg biryani for two",
+      "Kuch spicy veg chahiye 300 ke andar",
+    ],
+  },
+  jain: {
+    morning: [
+      "Jain-friendly idli sambar breakfast",
+      "Light Jain upma under ₹150",
+      "Jain-friendly dosa in 25 mins",
+      "Kuch spicy Jain-friendly 300 ke andar",
+    ],
+    lunch: [
+      "A light Jain lunch",
+      "Jain thali under ₹300",
+      "Jain dal khichdi & sabzi",
+      "Kuch spicy Jain-friendly 300 ke andar",
+    ],
+    snack: [
+      "Jain-friendly snacks",
+      "Jain khakhra & dhokla bites",
+      "Light Jain evening bites under ₹200",
+      "Kuch spicy Jain-friendly 300 ke andar",
+    ],
+    dinner: [
+      "A light Jain dinner under ₹300",
+      "Jain thali for dinner",
+      "Jain-friendly dessert under ₹150",
+      "Kuch spicy Jain-friendly 300 ke andar",
+    ],
+  },
+  eggetarian: {
+    morning: [
+      "Egg bhurji & toast breakfast",
+      "Crispy masala dosa breakfast",
+      "Masala omelette & chai in 25 mins",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+    lunch: [
+      "Egg biryani for two",
+      "Homestyle veg thali for lunch",
+      "Spicy egg curry & rice under ₹250",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+    snack: [
+      "Egg roll & evening bites",
+      "Tangy chaat under ₹200",
+      "Masala boiled egg & toast",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+    dinner: [
+      "Comforting egg biryani for two",
+      "Veg dinner under ₹300",
+      "A sweet dessert under ₹150",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+  },
+  nonveg: {
+    morning: [
+      "Chicken keema & bun breakfast",
+      "Egg bhurji & toast under ₹200",
+      "Crispy masala dosa breakfast",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+    lunch: [
+      "Chicken biryani for two",
+      "Butter chicken & naan lunch",
+      "Fish curry rice under ₹300",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+    snack: [
+      "Crispy chicken tikka bites",
+      "Chicken roll under ₹200",
+      "Spicy prawn starters",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+    dinner: [
+      "Late-night chicken biryani for two",
+      "Mutton curry & rotis for dinner",
+      "A sweet dessert under ₹150",
+      "Kuch spicy chahiye 300 ke andar",
+    ],
+  },
+};
+
+const NEUTRAL_LOADING_CHIPS = [
+  "Something light and fresh",
+  "Popular dishes under ₹300",
+  "Quick delivery in 25 mins",
+  "Kuch spicy chahiye 300 ke andar",
+];
+
+const MEAT_OR_FISH_RE =
+  /\b(chicken|mutton|lamb|goat|beef|pork|meat|fish|prawn|prawns|shrimp|crab|lobster|keema|seekh|pepperoni|bacon|ham)\b/i;
+const EGG_RE = /\b(egg|eggs|omelette|omlette|bhurji|anda|frittata)\b/i;
+const NON_JAIN_RE =
+  /\b(onion|pyaz|garlic|lehsun|potato|aloo|alu|ginger|adrak|carrot|gajar|beetroot|radish|mooli|mushroom)\b/i;
+
+function isOrderCompatibleWithDiet(order: OrderData, diet: Diet | null): boolean {
+  if (!diet) return false;
+  if (diet === "nonveg") return true;
+
+  return order.items.every((item) => {
+    const name = item.name;
+    if (MEAT_OR_FISH_RE.test(name)) return false;
+    if (diet === "eggetarian") return true;
+    if (EGG_RE.test(name)) return false;
+    if (diet === "veg") return true;
+    // diet === "jain"
+    if (/\bjain\b/i.test(name)) return true;
+    return !NON_JAIN_RE.test(name);
+  });
+}
+
+function getTimeSlot(hour: number): TimeSlot {
+  if (hour >= 6 && hour < 11) return "morning";
+  if (hour >= 11 && hour < 16) return "lunch";
+  if (hour >= 16 && hour < 19) return "snack";
+  return "dinner";
+}
+
+function getTimeGreetingAndChips(
+  hour: number,
+  diet: Diet | null,
+): {
   greeting: string;
   chips: string[];
 } {
-  if (hour >= 6 && hour < 11) {
-    return {
-      greeting: "Good morning ☀️",
-      chips: [
-        "Crispy masala dosa breakfast",
-        "Light poha breakfast under ₹150",
-        "Fresh idli sambar in 25 mins",
-        HINGLISH_CHIP,
-      ],
-    };
-  }
-  if (hour >= 11 && hour < 16) {
-    return {
-      greeting: "Lunch time 🍛",
-      chips: [
-        "Homestyle veg thali for lunch",
-        "Chicken biryani for two",
-        "A light Jain lunch",
-        HINGLISH_CHIP,
-      ],
-    };
-  }
-  if (hour >= 16 && hour < 19) {
-    return {
-      greeting: "Snack time ☕",
-      chips: [
-        "Tangy chaat under ₹200",
-        "Crispy evening snacks",
-        "Chai-time bites in 25 mins",
-        HINGLISH_CHIP,
-      ],
-    };
-  }
+  const slot = getTimeSlot(hour);
   return {
-    greeting: "Dinner time 🌙",
-    chips: [
-      "Comforting dinner under ₹300",
-      "A dessert under ₹150",
-      "Late-night biryani for two",
-      HINGLISH_CHIP,
-    ],
+    greeting: TIME_GREETINGS[slot],
+    chips: diet ? DIET_CHIPS[diet][slot] : NEUTRAL_LOADING_CHIPS,
   };
 }
 
@@ -92,7 +210,8 @@ export function ChatPanel({
   messages,
   status,
   error,
-  latestOrder,
+  diet,
+  orders,
   onSendMessage,
   onStop,
   onRetry,
@@ -109,8 +228,13 @@ export function ChatPanel({
   const isStreaming = status === "submitted" || status === "streaming";
 
   const { greeting, chips } = useMemo(
-    () => getTimeGreetingAndChips(new Date().getHours()),
-    [],
+    () => getTimeGreetingAndChips(new Date().getHours(), diet),
+    [diet],
+  );
+
+  const usualOrder = useMemo(
+    () => orders.find((order) => isOrderCompatibleWithDiet(order, diet)) ?? null,
+    [orders, diet],
   );
 
   useEffect(() => {
@@ -206,8 +330,8 @@ export function ChatPanel({
     }
   }
 
-  const usualItemsSummary = latestOrder
-    ? latestOrder.items
+  const usualItemsSummary = usualOrder
+    ? usualOrder.items
         .map((item) => `${item.quantity} × ${item.name}`)
         .join(", ")
     : "";
@@ -247,10 +371,14 @@ export function ChatPanel({
               ))}
             </div>
 
-            {latestOrder && (
+            {usualOrder && (
               <div className="usual-card">
                 <div className="usual-text">
-                  <span className="usual-eyebrow">Your usual from {latestOrder.restaurant.name}?</span>
+                  <span className="usual-eyebrow">
+                    {diet === "jain"
+                      ? `Your Jain usual from ${usualOrder.restaurant.name}?`
+                      : `Your usual from ${usualOrder.restaurant.name}?`}
+                  </span>
                   <p className="usual-items">{usualItemsSummary}</p>
                 </div>
                 <button
@@ -260,7 +388,7 @@ export function ChatPanel({
                   onClick={(e) => {
                     triggerRipple(e);
                     sendIfReady(
-                      `Order my usual again: ${usualItemsSummary} from ${latestOrder.restaurant.name}`,
+                      `Order my usual again: ${usualItemsSummary} from ${usualOrder.restaurant.name}`,
                     );
                   }}
                 >

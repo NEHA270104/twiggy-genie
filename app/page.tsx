@@ -84,7 +84,7 @@ function GenieWorkspace({
   const [cartTrigger, setCartTrigger] = useState(0);
   const [cartBumpTrigger, setCartBumpTrigger] = useState(0);
   const [orderTrigger, setOrderTrigger] = useState(0);
-  const [latestOrder, setLatestOrder] = useState<OrderData | null>(null);
+  const [orders, setOrders] = useState<OrderData[]>([]);
   const [showOrderSuccess, setShowOrderSuccess] = useState(false);
   const [flyingEmojis, setFlyingEmojis] = useState<FlyingEmojiItem[]>([]);
 
@@ -244,8 +244,8 @@ function GenieWorkspace({
     void regenerate();
   }, [clearError, regenerate]);
 
-  const handleOrdersLoaded = useCallback((orders: OrderData[]) => {
-    setLatestOrder(orders[0] ?? null);
+  const handleOrdersLoaded = useCallback((loadedOrders: OrderData[]) => {
+    setOrders(loadedOrders);
   }, []);
 
   const isStreaming = status === "submitted" || status === "streaming";
@@ -279,7 +279,8 @@ function GenieWorkspace({
           messages={messages}
           status={status}
           error={error}
-          latestOrder={latestOrder}
+          diet={profile?.diet ?? null}
+          orders={orders}
           onSendMessage={handleSendMessage}
           onStop={() => void stop()}
           onRetry={handleRetry}

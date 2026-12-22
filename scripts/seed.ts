@@ -5,7 +5,7 @@
  */
 import "dotenv/config";
 import { readFileSync, existsSync } from "node:fs";
-import { db, pool, restaurants, dishes } from "../src/db";
+import { db, closeDb, restaurants, dishes } from "../src/db";
 import { canonicalAllergen } from "../src/lib/guardrails";
 
 type Row = Record<string, unknown>;
@@ -79,7 +79,7 @@ async function main() {
   for (let i = 0; i < rRows.length; i += 50) await db.insert(restaurants).values(rRows.slice(i, i + 50)).onConflictDoNothing();
   for (let i = 0; i < dRows.length; i += 200) await db.insert(dishes).values(dRows.slice(i, i + 200)).onConflictDoNothing();
   console.log("Done");
-  await pool.end();
+  await closeDb();
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

@@ -13,8 +13,10 @@ const MODEL = process.env.GENIE_MODEL || "gemini-3.5-flash-lite";
 export async function POST(req: Request) {
   let user;
   try { user = await requireUser(req); } catch (e) {
-    const err = e as AppError;
-    return Response.json({ error: err.code, message: err.message }, { status: err.status ?? 401 });
+    // Only a real auth failure is a 401 (the UI logs out on 401). Anything else, e.g. a DB hiccup, is a 500.
+    if (e instanceof AppError) return Response.json({ error: e.code, message: e.message }, { status: e.status });
+    console.error(e);
+    return Response.json({ error: "internal", message: "Temporary problem, please try again" }, { status: 500 });
   }
   const { messages } = (await req.json()) as { messages: UIMessage[] };
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
@@ -26,7 +28,10 @@ export async function POST(req: Request) {
     system: await systemPrompt(user),
     messages: await convertToModelMessages(messages.slice(-20)),
     tools,
-    stopWhen: stepCountIs(8),
+    stopWhen: stepCountIs(10),
+    // Run tool calls one by one: the model sometimes calls add_to_cart and preview_order in the
+    // same step, and the preview must see the updated cart.
+    toolCallConcurrency: 1,
     maxRetries: 4,
     onFinish: async () => { await close(); },
   });

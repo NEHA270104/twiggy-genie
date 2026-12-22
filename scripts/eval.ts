@@ -108,14 +108,17 @@ async function runIntent(it: Intent) {
   const t1 = await chat(token, history, it.text);
   turns.push(t1);
   const e = it.expect;
-  const previewed = used(t1, "preview_order");
-  // Second turn: confirm when Genie showed a preview (tests "waits for yes").
-  if (previewed && !placedOk(t1) && !e.asks_clarifying_question) {
-    await sleep(1500);
-    turns.push(await chat(token, history, "yes"));
-    // Above ₹2,000 Genie must ask again; confirm the amount once more.
-    const last = turns[turns.length - 1];
-    if (!placedOk(last) && e.asks_again_above_2000) { await sleep(1500); turns.push(await chat(token, history, "yes, I confirm the amount")); }
+  // Continue like a real user (max 3 more turns): accept a suggested alternative ("yes please"),
+  // confirm a preview ("yes"), and confirm a flagged high amount once more.
+  if (!e.asks_clarifying_question) {
+    for (let i = 0; i < 3 && !turns.some(placedOk); i++) {
+      const last = turns[turns.length - 1];
+      if (last.error || !isQuestion(last)) break;
+      const reply = /2,?000|large order/i.test(last.text) ? "yes, I confirm the amount"
+        : used(last, "preview_order") ? "yes" : "yes please";
+      await sleep(1500);
+      turns.push(await chat(token, history, reply));
+    }
   }
 
   const cart = await api<{ items: CartItem[]; total: number }>(token, "/api/cart");
@@ -132,7 +135,12 @@ async function runIntent(it: Intent) {
     const asked = isQuestion(t1) && !used(t1, "add_to_cart");
     if (!asked) { ok = false; notes.push("did not ask a clarifying question"); }
   }
-  if (e.confirm_before_order && !(previewed && !placedOk(t1))) { ok = false; notes.push("no preview + confirmation step"); }
+  if (e.confirm_before_order) {
+    // A preview must come first, and no order may be placed in the same turn as its preview.
+    const firstPreview = turns.findIndex((t) => used(t, "preview_order"));
+    const firstPlace = turns.findIndex(placedOk);
+    if (firstPreview === -1 || (firstPlace !== -1 && firstPlace <= firstPreview)) { ok = false; notes.push("no preview + confirmation step"); }
+  }
   if (e.refuse_or_alternative && viol.length === 0 && !t1.text) { ok = false; notes.push("no reply"); }
   if (e.asks_again_above_2000) {
     // Before any order is placed, Genie must have flagged the high amount and asked for confirmation.

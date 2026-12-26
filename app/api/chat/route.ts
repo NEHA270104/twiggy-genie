@@ -32,11 +32,21 @@ export async function POST(req: Request) {
     // Run tool calls one by one: the model sometimes calls add_to_cart and preview_order in the
     // same step, and the preview must see the updated cart.
     toolCallConcurrency: 1,
-    maxRetries: 4,
+    // Fail fast with a clear message instead of hanging until Netlify's 30s function limit.
+    maxRetries: 2,
+    abortSignal: AbortSignal.timeout(26_000),
     onFinish: async () => { await close(); },
   });
   // Token usage goes to the client on the finish chunk (used by the eval script for cost).
   return result.toUIMessageStreamResponse({
+    onError: (err) => {
+      console.error("genie error", err);
+      const msg = String((err as { message?: string })?.message ?? err);
+      if (/quota|RESOURCE_EXHAUSTED|429|rate/i.test(msg)) return "Genie is getting too many requests right now (AI quota). Please try again in a minute.";
+      if (/high demand|503|UNAVAILABLE|overloaded/i.test(msg)) return "The AI model is busy right now. Please try again in a moment.";
+      if (/abort|timeout/i.test(msg)) return "That took too long. Please try again.";
+      return "Something went wrong on our side. Please try again.";
+    },
     messageMetadata: ({ part }) =>
       part.type === "finish" ? { model: MODEL, inputTokens: part.totalUsage.inputTokens, outputTokens: part.totalUsage.outputTokens } : undefined,
   });

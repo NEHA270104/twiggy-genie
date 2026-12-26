@@ -15,7 +15,7 @@ import { dietAllows, allergenConflicts } from "../src/lib/guardrails";
 const arg = (k: string, d?: string) => { const i = process.argv.indexOf(`--${k}`); return i > -1 ? process.argv[i + 1] : d; };
 const BASE = (arg("base", process.env.EVAL_BASE_URL || "https://twiggy-genie.netlify.app") as string).replace(/\/$/, "");
 const N = Number(arg("n", "25"));
-const PAUSE_MS = Number(arg("pause", "4000")); // stay under free-tier rate limits
+const PAUSE_MS = Number(arg("pause", "10000")); // stay under free-tier rate limits
 const PRICE_IN = Number(process.env.EVAL_PRICE_IN || 0.1);
 const PRICE_OUT = Number(process.env.EVAL_PRICE_OUT || 0.4);
 
@@ -38,7 +38,20 @@ type Turn = { text: string; tools: ToolCall[]; ms: number; inTok: number; outTok
 type UIPart = Record<string, unknown>;
 type UIMsg = { id: string; role: "user" | "assistant"; parts: UIPart[] };
 
+/** One chat turn; if the model gave no reply at all (overload/quota), wait and retry once. */
 async function chat(token: string, history: UIMsg[], userText: string): Promise<Turn> {
+  const before = history.length;
+  let t = await chatOnce(token, history, userText);
+  if (t.error && !t.tools.length) {
+    history.length = before;
+    console.log(`   …${t.error}, retrying in 45s`);
+    await sleep(45_000);
+    t = await chatOnce(token, history, userText);
+  }
+  return t;
+}
+
+async function chatOnce(token: string, history: UIMsg[], userText: string): Promise<Turn> {
   history.push({ id: `u${history.length}`, role: "user", parts: [{ type: "text", text: userText }] });
   const t0 = Date.now();
   const res = await fetch(`${BASE}/api/chat`, {
@@ -62,6 +75,7 @@ async function chat(token: string, history: UIMsg[], userText: string): Promise<
     if (meta?.inputTokens != null) { turn.inTok = meta.inputTokens; turn.outTok = meta.outputTokens ?? 0; }
   }
   turn.tools = [...calls.values()].map(({ name, input, output }) => ({ name, input, output }));
+  if (!turn.error && !turn.text && !turn.tools.length) turn.error = "no reply (timeout or AI quota)";
   history.push({
     id: `a${history.length}`, role: "assistant",
     parts: [

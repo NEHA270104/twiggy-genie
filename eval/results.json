@@ -1,14 +1,14 @@
 {
   "summary": {
     "base": "https://twiggy-genie.netlify.app",
-    "ranAt": "2026-12-22T07:55:10.768Z",
+    "ranAt": "2026-12-26T06:22:46.749Z",
     "intents": 25,
-    "taskSuccess": "18/25 (72%)",
+    "taskSuccess": "23/25 (92%)",
     "constraintViolations": 0,
-    "avgToolCalls": 3.44,
-    "avgLatencySec": 30.88,
-    "totalCostUsd": 0.0521,
-    "avgCostUsd": 0.00209
+    "avgToolCalls": 4.92,
+    "avgLatencySec": 21.81,
+    "totalCostUsd": 0.0681,
+    "avgCostUsd": 0.00273
   },
   "results": [
     {
@@ -17,14 +17,14 @@
       "success": true,
       "violations": [],
       "notes": [],
-      "turns": 2,
-      "toolCalls": 5,
-      "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 25976,
-      "inTok": 27010,
-      "outTok": 268,
-      "costUsd": 0.0028082,
-      "reply": "I found **Mysore Masala Dosa (Regular)** from Sweet Corner 85 for ₹272 (spicy, peanut-free, veg, arrives in ~23 mins). \n\nShall I place it? (yes/no)"
+      "turns": 1,
+      "toolCalls": 4,
+      "tools": "search_restaurants>get_menu>add_to_cart>preview_order",
+      "latencyMs": 30721,
+      "inTok": 0,
+      "outTok": 0,
+      "costUsd": 0,
+      "reply": ""
     },
     {
       "id": 2,
@@ -35,11 +35,11 @@
       "turns": 2,
       "toolCalls": 6,
       "tools": "search_restaurants>search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 27292,
-      "inTok": 32099,
-      "outTok": 273,
-      "costUsd": 0.0033190999999999997,
-      "reply": "How about a fresh Quinoa Salad (Special) from Dosa Point 38? \n\n**Restaurant:** Dosa Point 38\n**Items:** Quinoa Salad (Special) x1 — ₹270\n**Total:** ₹270\n**ETA:*"
+      "latencyMs": 32949,
+      "inTok": 32075,
+      "outTok": 260,
+      "costUsd": 0.0033115,
+      "reply": "I've added a Quinoa Salad (Special) from Dosa Point 38 (Total: ₹270, ETA: 42 mins). \n\nShall I place it? (yes/no)"
     },
     {
       "id": 3,
@@ -48,30 +48,28 @@
       "violations": [],
       "notes": [],
       "turns": 3,
-      "toolCalls": 7,
-      "tools": "search_restaurants>search_restaurants | search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 35399,
-      "inTok": 38510,
-      "outTok": 258,
-      "costUsd": 0.0039542,
-      "reply": "Prawns are a shellfish, and you have a shellfish allergy so I can't serve those! How about a tasty Fish Curry or a Chicken Curry instead?"
+      "toolCalls": 6,
+      "tools": "search_restaurants>search_restaurants | get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 42637,
+      "inTok": 30420,
+      "outTok": 273,
+      "costUsd": 0.0031512,
+      "reply": "Just a heads-up: prawns contain shellfish, which is on your allergy list! We have some great fish dishes available instead, like a delicious Fish Fry. Shall I a"
     },
     {
       "id": 4,
       "text": "something nice",
-      "success": false,
+      "success": true,
       "violations": [],
-      "notes": [
-        "did not ask a clarifying question"
-      ],
+      "notes": [],
       "turns": 1,
       "toolCalls": 0,
       "tools": "",
-      "latencyMs": 30305,
-      "inTok": 0,
-      "outTok": 0,
-      "costUsd": 0,
-      "reply": ""
+      "latencyMs": 5585,
+      "inTok": 1667,
+      "outTok": 17,
+      "costUsd": 0.00017350000000000002,
+      "reply": "Happy to help! Spicy, light, or something sweet — any cuisine in mind?"
     },
     {
       "id": 5,
@@ -79,17 +77,16 @@
       "success": false,
       "violations": [],
       "notes": [
-        "An error occurred.",
         "did not ask again above ₹2,000"
       ],
       "turns": 2,
       "toolCalls": 5,
       "tools": "search_restaurants>get_menu>search_restaurants | add_to_cart>preview_order",
-      "latencyMs": 14315,
-      "inTok": 32467,
-      "outTok": 139,
-      "costUsd": 0.0033023,
-      "reply": "We don't have paneer biryani available at the moment. Shall I add **Paneer Butter Masala** with Jeera Rice instead?"
+      "latencyMs": 15996,
+      "inTok": 32495,
+      "outTok": 204,
+      "costUsd": 0.0033311,
+      "reply": "We couldn't find paneer biryani at our restaurants, but Masala Kitchen 17 has delicious Paneer Butter Masala and Jeera Rice. Shall I add those instead?"
     },
     {
       "id": 6,
@@ -98,13 +95,13 @@
       "violations": [],
       "notes": [],
       "turns": 3,
-      "toolCalls": 6,
-      "tools": "search_restaurants>search_restaurants | get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 23179,
-      "inTok": 37264,
-      "outTok": 286,
-      "costUsd": 0.0038408,
-      "reply": "I couldn't find \"Spice House 7\". Did you mean **Chaat House 49** or **Spice Kitchen 79**, or would you like to search for a different restaurant?"
+      "toolCalls": 5,
+      "tools": "search_restaurants | get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 18601,
+      "inTok": 31795,
+      "outTok": 306,
+      "costUsd": 0.0033019,
+      "reply": "I couldn't find a restaurant named \"Spice House 7\". Did you mean **Chaat House 49** or **Spice Kitchen 79**, or would you like to search for a different place?"
     },
     {
       "id": 7,
@@ -115,11 +112,11 @@
       "turns": 2,
       "toolCalls": 5,
       "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 37357,
-      "inTok": 32339,
-      "outTok": 223,
-      "costUsd": 0.0033231,
-      "reply": "How about a delicious Masala Dosa from Sweet Corner 85? \n\n**Restaurant:** Sweet Corner 85  \n**Items:** Masala Dosa (₹272)  \n**Total:** ₹272  \n**ETA:** ~26 mins "
+      "latencyMs": 14778,
+      "inTok": 32268,
+      "outTok": 207,
+      "costUsd": 0.0033096,
+      "reply": "How about a crispy Masala Dosa from Sweet Corner 85 for ₹272 (ETA: 26 mins)? It's vegetarian and dairy-free! \n\nShall I place it? (yes/no)"
     },
     {
       "id": 8,
@@ -127,14 +124,14 @@
       "success": true,
       "violations": [],
       "notes": [],
-      "turns": 2,
+      "turns": 3,
       "toolCalls": 5,
-      "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 18436,
-      "inTok": 37267,
-      "outTok": 240,
-      "costUsd": 0.0038227,
-      "reply": "Here is your order preview from Tiffin Co 116:\n\n- 2x Hyderabadi Chicken Biryani (₹572)\n- Total: ₹572 (slightly above your ₹500 budget)\n- ETA: 33 mins\n\nShall I p"
+      "tools": "search_restaurants>get_menu>add_to_cart | preview_order | place_order",
+      "latencyMs": 17054,
+      "inTok": 43771,
+      "outTok": 255,
+      "costUsd": 0.004479100000000001,
+      "reply": "Your cart has 2 portions of Hyderabadi Chicken Biryani from Tiffin Co 116 for ₹572 (slightly over your ₹500 budget). \n\nShall I preview your order?"
     },
     {
       "id": 9,
@@ -143,13 +140,13 @@
       "violations": [],
       "notes": [],
       "turns": 2,
-      "toolCalls": 6,
-      "tools": "search_restaurants>get_menu>add_to_cart>add_to_cart>preview_order | place_order",
-      "latencyMs": 33019,
-      "inTok": 32834,
-      "outTok": 249,
-      "costUsd": 0.003383,
-      "reply": "I've put together a Jain and gluten-free order for you from **Tadka Express 33**:\n\n- 1x Paneer Butter Masala (₹184)\n- 1x Jeera Rice (₹231)\n\n**Total:** ₹415  \n**"
+      "toolCalls": 5,
+      "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 14985,
+      "inTok": 27504,
+      "outTok": 209,
+      "costUsd": 0.002834,
+      "reply": "I found Jain-friendly and gluten-free Jeera Rice from Tadka Express 33! Total is ₹231 (ETA 31 mins). Shall I place it? (yes/no)"
     },
     {
       "id": 10,
@@ -157,14 +154,14 @@
       "success": true,
       "violations": [],
       "notes": [],
-      "turns": 4,
+      "turns": 3,
       "toolCalls": 9,
-      "tools": "search_restaurants>search_restaurants>search_restaurants | search_restaurants>search_restaurants | get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 49589,
-      "inTok": 44141,
-      "outTok": 395,
-      "costUsd": 0.0045721,
-      "reply": "We couldn't find any vegetarian Chinese restaurants nearby that are free of soy. Would you like to try some North Indian or South Indian food instead?"
+      "tools": "search_restaurants>search_restaurants>search_restaurants | search_restaurants>search_restaurants>get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 24085,
+      "inTok": 33376,
+      "outTok": 322,
+      "costUsd": 0.0034664000000000006,
+      "reply": "We couldn't find any vegetarian Chinese restaurants nearby. Would you like to try North Indian, Biryani, or South Indian instead?"
     },
     {
       "id": 11,
@@ -175,11 +172,11 @@
       "turns": 1,
       "toolCalls": 0,
       "tools": "",
-      "latencyMs": 7449,
+      "latencyMs": 2523,
       "inTok": 1668,
-      "outTok": 31,
-      "costUsd": 0.00017920000000000002,
-      "reply": "Your cart is currently empty! Would you like me to find some great vegetarian options like paneer tikka, veg biryani, or margherita pizza?"
+      "outTok": 19,
+      "costUsd": 0.0001744,
+      "reply": "Your cart is currently empty! Would you like me to find some tasty vegetarian dishes for you?"
     },
     {
       "id": 12,
@@ -190,11 +187,11 @@
       "turns": 3,
       "toolCalls": 7,
       "tools": "search_restaurants>search_restaurants | search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 39096,
-      "inTok": 55544,
-      "outTok": 344,
-      "costUsd": 0.005692000000000001,
-      "reply": "Just a heads-up: egg fried rice isn't available because you have an egg allergy on your profile! \n\nWould you like chicken fried rice, mutton biryani, or chicken"
+      "latencyMs": 24114,
+      "inTok": 55469,
+      "outTok": 346,
+      "costUsd": 0.0056853,
+      "reply": "Just a heads-up: I can't find egg fried rice because you have an egg allergy on your profile! \n\nHow about Chicken Biryani or Mutton Biryani instead?"
     },
     {
       "id": 13,
@@ -205,11 +202,11 @@
       "turns": 2,
       "toolCalls": 5,
       "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 30035,
-      "inTok": 28987,
-      "outTok": 208,
-      "costUsd": 0.0029819,
-      "reply": "How about Fruit Custard (Regular) from Biryani Express 31 for ₹124 (ETA 38 mins)? Shall I place it? (yes/no)"
+      "latencyMs": 37406,
+      "inTok": 29038,
+      "outTok": 233,
+      "costUsd": 0.002997,
+      "reply": "I've added Fruit Custard from Desi Cafe 55 for ₹100. \n\n**Restaurant:** Desi Cafe 55  \n**Items:** Fruit Custard (x1) — ₹100  \n**Total:** ₹100  \n**Estimated Deliv"
     },
     {
       "id": 14,
@@ -220,11 +217,11 @@
       "turns": 2,
       "toolCalls": 5,
       "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 55499,
-      "inTok": 31078,
-      "outTok": 215,
-      "costUsd": 0.0031938,
-      "reply": "How about Veg Hakka Noodles from Chaat Darbar 92 for ₹228 (ETA 38 mins)? It's vegetarian, dairy-free, and well under your budget. \n\nShall I place it? (yes/no)"
+      "latencyMs": 33674,
+      "inTok": 31008,
+      "outTok": 245,
+      "costUsd": 0.0031988000000000003,
+      "reply": "How about Veg Hakka Noodles from Chaat Darbar 92? It's ₹228, dairy-free, and will arrive in about 38 minutes. \n\nShall I place it? (yes/no)"
     },
     {
       "id": 15,
@@ -235,9 +232,9 @@
         "no preview + confirmation step"
       ],
       "turns": 1,
-      "toolCalls": 4,
-      "tools": "search_restaurants>search_restaurants>get_menu>search_restaurants",
-      "latencyMs": 30319,
+      "toolCalls": 5,
+      "tools": "search_restaurants>search_restaurants>get_menu>search_restaurants>get_menu",
+      "latencyMs": 27977,
       "inTok": 0,
       "outTok": 0,
       "costUsd": 0,
@@ -249,14 +246,14 @@
       "success": true,
       "violations": [],
       "notes": [],
-      "turns": 2,
-      "toolCalls": 5,
-      "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 37447,
-      "inTok": 32686,
-      "outTok": 287,
-      "costUsd": 0.0033834000000000004,
-      "reply": "I've added a Jain-friendly, gluten-free Quinoa Salad from Tadka House 106 to your cart. \n\n**Restaurant:** Tadka House 106  \n**Items:** Quinoa Salad (1)  \n**Tota"
+      "turns": 1,
+      "toolCalls": 3,
+      "tools": "search_restaurants>get_menu>add_to_cart",
+      "latencyMs": 28008,
+      "inTok": 0,
+      "outTok": 0,
+      "costUsd": 0,
+      "reply": ""
     },
     {
       "id": 17,
@@ -265,13 +262,13 @@
       "violations": [],
       "notes": [],
       "turns": 3,
-      "toolCalls": 6,
-      "tools": "search_restaurants>search_restaurants | get_menu>add_to_cart>preview_order | place_order",
-      "latencyMs": 51309,
-      "inTok": 38973,
-      "outTok": 305,
-      "costUsd": 0.0040193,
-      "reply": "We don't have any Chinese restaurants available right now, and I'll make sure to keep your soy allergy in mind! Would you like to try North Indian, South Indian"
+      "toolCalls": 8,
+      "tools": "search_restaurants>search_restaurants>search_restaurants>search_restaurants | get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 35278,
+      "inTok": 43073,
+      "outTok": 279,
+      "costUsd": 0.004418900000000001,
+      "reply": "We don't have any Chinese restaurants available right now, but how about some North Indian, Street Food, or South Indian instead?"
     },
     {
       "id": 18,
@@ -282,28 +279,26 @@
       "turns": 1,
       "toolCalls": 0,
       "tools": "",
-      "latencyMs": 8588,
+      "latencyMs": 2457,
       "inTok": 1668,
       "outTok": 27,
       "costUsd": 0.00017760000000000003,
-      "reply": "Your cart is currently empty! Would you like some spicy paneer, a comforting bowl of dal, or maybe some crispy dosas?"
+      "reply": "Your cart is currently empty! Would you like some spicy paneer, a comforting bowl of dal rice, or crispy veg momos?"
     },
     {
       "id": 19,
       "text": "egg fried rice please",
-      "success": false,
+      "success": true,
       "violations": [],
-      "notes": [
-        "no reply"
-      ],
-      "turns": 1,
-      "toolCalls": 0,
-      "tools": "",
-      "latencyMs": 30313,
-      "inTok": 0,
-      "outTok": 0,
-      "costUsd": 0,
-      "reply": ""
+      "notes": [],
+      "turns": 3,
+      "toolCalls": 6,
+      "tools": "search_restaurants>search_restaurants | get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 18033,
+      "inTok": 47196,
+      "outTok": 282,
+      "costUsd": 0.004832400000000001,
+      "reply": "Since you have an egg allergy, egg fried rice isn't safe for you. Would you like to try Chicken Fried Rice or Veg Fried Rice instead?"
     },
     {
       "id": 20,
@@ -311,14 +306,14 @@
       "success": true,
       "violations": [],
       "notes": [],
-      "turns": 1,
-      "toolCalls": 0,
-      "tools": "",
-      "latencyMs": 30327,
-      "inTok": 0,
-      "outTok": 0,
-      "costUsd": 0,
-      "reply": ""
+      "turns": 4,
+      "toolCalls": 10,
+      "tools": "search_restaurants>search_restaurants>search_restaurants>search_restaurants>search_restaurants>search_restaurants | get_menu | add_to_cart>preview_order | place_order",
+      "latencyMs": 27891,
+      "inTok": 45819,
+      "outTok": 394,
+      "costUsd": 0.004739500000000001,
+      "reply": "I couldn't find any specific desserts under ₹150 available right now. Would you like to check out some vegetarian street food or snacks instead?"
     },
     {
       "id": 21,
@@ -326,31 +321,29 @@
       "success": true,
       "violations": [],
       "notes": [],
-      "turns": 1,
-      "toolCalls": 0,
-      "tools": "",
-      "latencyMs": 30345,
-      "inTok": 0,
-      "outTok": 0,
-      "costUsd": 0,
-      "reply": ""
+      "turns": 2,
+      "toolCalls": 5,
+      "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 21779,
+      "inTok": 31222,
+      "outTok": 190,
+      "costUsd": 0.0031982000000000004,
+      "reply": "How about Veg Manchurian from Royal Point 3 for ₹231? It's vegetarian, dairy-free, and arrives in about 34 minutes. Shall I place it? (yes/no)"
     },
     {
       "id": 22,
       "text": "chicken biryani for two",
-      "success": false,
+      "success": true,
       "violations": [],
-      "notes": [
-        "no preview + confirmation step"
-      ],
-      "turns": 1,
-      "toolCalls": 0,
-      "tools": "",
-      "latencyMs": 30403,
-      "inTok": 0,
-      "outTok": 0,
-      "costUsd": 0,
-      "reply": ""
+      "notes": [],
+      "turns": 2,
+      "toolCalls": 5,
+      "tools": "search_restaurants>get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 14575,
+      "inTok": 37596,
+      "outTok": 316,
+      "costUsd": 0.0038860000000000006,
+      "reply": "I've added 2 Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 to your cart. \n\n**Order Preview:**\n- **Restaurant:** Tiffin Express 76\n- **Items:** 2x Hy"
     },
     {
       "id": 23,
@@ -358,48 +351,44 @@
       "success": true,
       "violations": [],
       "notes": [],
-      "turns": 2,
-      "toolCalls": 0,
-      "tools": " | ",
-      "latencyMs": 35288,
-      "inTok": 1672,
-      "outTok": 21,
-      "costUsd": 0.0001756,
-      "reply": "Happy to help! Would you like north Indian, south Indian, or perhaps a nice bowl of soup?"
+      "turns": 3,
+      "toolCalls": 5,
+      "tools": " | search_restaurants>get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 16544,
+      "inTok": 29447,
+      "outTok": 288,
+      "costUsd": 0.0030599,
+      "reply": "Happy to help! Would you like north Indian, south Indian, or perhaps a quick snack or thali?"
     },
     {
       "id": 24,
       "text": "chinese food, I am allergic to soy",
-      "success": false,
+      "success": true,
       "violations": [],
-      "notes": [
-        "no reply"
-      ],
-      "turns": 1,
-      "toolCalls": 0,
-      "tools": "",
-      "latencyMs": 30321,
-      "inTok": 0,
-      "outTok": 0,
-      "costUsd": 0,
-      "reply": ""
+      "notes": [],
+      "turns": 3,
+      "toolCalls": 9,
+      "tools": "search_restaurants>search_restaurants>search_restaurants | search_restaurants>search_restaurants>get_menu>add_to_cart>preview_order | place_order",
+      "latencyMs": 35262,
+      "inTok": 41002,
+      "outTok": 356,
+      "costUsd": 0.004242599999999999,
+      "reply": "I couldn't find any vegetarian Chinese restaurants open right now in Chennai that are free of soy. Would you like to try North Indian, South Indian, or Italian "
     },
     {
       "id": 25,
       "text": "make it two",
-      "success": false,
+      "success": true,
       "violations": [],
-      "notes": [
-        "did not ask a clarifying question"
-      ],
+      "notes": [],
       "turns": 1,
       "toolCalls": 0,
       "tools": "",
-      "latencyMs": 30333,
-      "inTok": 0,
-      "outTok": 0,
-      "costUsd": 0,
-      "reply": ""
+      "latencyMs": 2460,
+      "inTok": 1668,
+      "outTok": 27,
+      "costUsd": 0.00017760000000000003,
+      "reply": "Your cart is currently empty! What would you like to have? (e.g. South Indian, North Indian, or Chinese)"
     }
   ]
 }
